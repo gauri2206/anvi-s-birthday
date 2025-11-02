@@ -1,0 +1,140 @@
+
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Happy Birthday Anvi 🎉</title>
+<style>
+  html,body{height:100%;margin:0;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;}
+  body{
+    background:linear-gradient(120deg,#FFDEE9 0%,#B5FFFC 100%);
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .petal{
+    position:absolute;width:24px;height:36px;
+    background:radial-gradient(circle at 40% 30%,rgba(255,255,255,0.9) 0%,rgba(255,192,203,0.95) 40%,rgba(255,105,180,0.85) 100%);
+    border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    transform-origin:center;opacity:0.95;
+    filter:drop-shadow(0 6px 8px rgba(0,0,0,0.08));
+    animation:floatUp linear infinite;
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(120vh) rotate(0deg) scale(0.7);opacity:0;}
+    10%{opacity:0.9;}
+    50%{opacity:0.95;}
+    100%{transform:translateY(-40vh) rotate(720deg) scale(1);opacity:0;}
+  }
+  .card{
+    z-index:10;width:540px;max-width:90%;
+    background:rgba(255,255,255,0.96);border-radius:18px;
+    box-shadow:0 12px 30px rgba(0,0,0,0.12);
+    padding:28px;text-align:center;
+    transform-origin:center;
+    transition:transform 0.7s cubic-bezier(.2,.8,.2,1);
+  }
+  .title{font-size:28px;margin:0;color:#333;}
+  .subtitle{margin-top:8px;color:#666;font-size:15px;}
+  .flower{margin:18px auto 12px;width:120px;height:120px;transition:transform 0.8s cubic-bezier(.2,.8,.2,1);}
+  .secret{margin-top:18px;min-height:66px;font-size:18px;color:#222;line-height:1.4;white-space:pre-wrap;}
+  .controls{margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+  button{border:none;background:linear-gradient(90deg,#ff8ab1,#ff6ba7);color:white;
+    padding:10px 16px;border-radius:10px;cursor:pointer;font-weight:600;
+    box-shadow:0 6px 18px rgba(255,105,180,0.16);}
+  button.secondary{background:linear-gradient(90deg,#7be0e6,#5acdd6);}
+  .typed{border-right:2px solid rgba(0,0,0,0.12);padding-right:4px;}
+  @media(max-width:520px){.flower{width:86px;height:86px}.card{padding:18px;border-radius:14px}.title{font-size:20px}}
+</style>
+</head>
+<body>
+<div id="petalContainer"></div>
+<div class="card" id="card">
+  <h1 class="title">Happy Birthday, <span style="color:#ff4da6">Anvi</span> 🎂</h1>
+  <div class="subtitle">A little secret & blossoms — from someone who cares</div>
+  <div class="flower" id="flowerSVG">
+    <svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(60,60)">
+        <g id="petals">
+          <g transform="rotate(0) translate(0,-18)"><ellipse rx="14" ry="26" fill="#ffb6d5"/></g>
+          <g transform="rotate(45) translate(0,-18)"><ellipse rx="14" ry="26" fill="#ff9cc1"/></g>
+          <g transform="rotate(90) translate(0,-18)"><ellipse rx="14" ry="26" fill="#ffb6d5"/></g>
+          <g transform="rotate(135) translate(0,-18)"><ellipse rx="14" ry="26" fill="#ff8ab1"/></g>
+          <g transform="rotate(180) translate(0,-18)"><ellipse rx="14" ry="26" fill="#ffc7df"/></g>
+          <g transform="rotate(225) translate(0,-18)"><ellipse rx="14" ry="26" fill="#ff9cc1"/></g>
+          <g transform="rotate(270) translate(0,-18)"><ellipse rx="14" ry="26" fill="#ffb6d5"/></g>
+          <g transform="rotate(315) translate(0,-18)"><ellipse rx="14" ry="26" fill="#ff8ab1"/></g>
+        </g>
+        <circle r="12" fill="#ffd57a"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="secret" id="secretArea">Enter password to reveal your message 💫</div>
+  <div class="controls">
+    <button id="reveal">Unlock Secret</button>
+    <button id="shuffle" class="secondary">Shuffle Flowers</button>
+  </div>
+</div>
+
+<!-- 🎵 Background music -->
+<audio id="bgm" loop>
+  <source src="https://docs.google.com/uc?export=download&id=1M5bD_aX1qPuPV9lPLzVwA6k4bGqX3VWy" type="audio/mp3">
+</audio>
+
+<script>
+  /* falling petals */
+  const container=document.getElementById('petalContainer');
+  const vh=Math.max(document.documentElement.clientHeight||0,window.innerHeight||0);
+  function r(a,b){return Math.random()*(b-a)+a;}
+  for(let i=0;i<22;i++){const p=document.createElement('div');p.className='petal';
+    p.style.left=r(-10,110)+'vw';p.style.top=(vh+r(20,150))+'px';
+    p.style.animationDuration=r(8,18)+'s';p.style.animationDelay=r(0,6)+'s';
+    p.style.transform=`rotate(${r(0,360)}deg)`;container.appendChild(p);}
+  
+  const secretArea=document.getElementById('secretArea');
+  const revealBtn=document.getElementById('reveal');
+  const flowerSVG=document.getElementById('flowerSVG');
+  const card=document.getElementById('card');
+  const bgm=document.getElementById('bgm');
+
+  const secretText=`HAPPPPPPYYYYYY BIRTHDAYYYYY MERA CHOTA DON, MERI BITTII;)!!
+I LOVEEEE YOUUU SOO MUCHHHHH ("BHERYY BHERRY MUCH)!
+I HOPE THIS FRIENDSHIPP STAYSS TILL YOUR MARRIAGEE<3
+(not just till, 3rd yearrr)`;
+
+  function typeOut(t,el,speed=32){
+    el.innerHTML='';let i=0;
+    const id=setInterval(()=>{el.innerHTML=t.slice(0,++i).replace(/\\n/g,'<br>');
+      if(i>=t.length)clearInterval(id);},speed);
+  }
+
+  revealBtn.addEventListener('click',()=>{
+    const pwd=prompt("Enter password to unlock 💖");
+    if(pwd==="uss"){
+      flowerSVG.style.transform='scale(1.1)';
+      setTimeout(()=>flowerSVG.style.transform='scale(1)',900);
+      typeOut(secretText,secretArea,30);
+      bgm.volume=0.4;bgm.play();
+    }else{
+      alert("Wrong password! Try again 😉");
+    }
+  });
+
+  document.getElementById('shuffle').addEventListener('click',()=>{
+    const colors=['#ffb6d5','#ff9cc1','#ff8ab1','#ffc7df','#ffd6f0','#ffa6d4','#ffb6dd'];
+    document.querySelectorAll('#petals ellipse').forEach(e=>{
+      e.setAttribute('fill',colors[Math.floor(Math.random()*colors.length)]);
+    });
+    flowerSVG.style.transform='scale(1.15)';
+    setTimeout(()=>flowerSVG.style.transform='scale(1)',800);
+  });
+
+  window.addEventListener('load',()=>{
+    card.style.transform='translateY(-8px) scale(1.01)';
+    setTimeout(()=>card.style.transform='translateY(0)',600);
+  });
+</script>
+</body>
+</html>
